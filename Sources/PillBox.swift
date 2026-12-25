@@ -37,7 +37,8 @@ struct PillBox: View {
         let done = !doses.isEmpty && left == 0
         let lidOpen = !done && !doses.isEmpty && !future
         let state = doses.isEmpty ? "אין מנות" : done ? "כל המנות סומנו"
-            : future ? "\(doses.count) מנות מתוכננות" : "\(left) מנות לא סומנו"
+            : future ? (doses.count == 1 ? "מנה אחת מתוכננת" : "\(doses.count) מנות מתוכננות")
+            : left == 1 ? "מנה אחת לא סומנה" : "\(left) מנות לא סומנו"
         return Button { open(date) } label: {
             VStack(spacing: 4) {
                 ZStack(alignment: .top) {

@@ -88,7 +88,8 @@ final class TrufotUITests: XCTestCase {
         XCTAssertTrue(has("נלקח"), "הסימון לא נשמר")
         tap(app.buttons["undo-בדיקה"])
         XCTAssertTrue(app.buttons["take-בדיקה"].waitForExistence(timeout: 10))
-        tap(button("עריכת בדיקה"))
+        // SwiftUI עוטף ערכים משולבים בסימני כיווניות נסתרים, לכן מחפשים בחלקים
+        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@", "עריכת", "בדיקה")).firstMatch)
         tap(button("מחיקת התרופה"))
         tap(app.buttons.matching(identifier: "מחיקה").firstMatch)
         XCTAssertTrue(has("עוד אין תרופות"))
@@ -102,7 +103,7 @@ final class TrufotUITests: XCTestCase {
         shot("3-timeline-2")
         app.swipeUp()
         shot("3-timeline-3")
-        let today = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "היום, ")).firstMatch
+        let today = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "day-", "היום")).firstMatch
         tap(today)
         XCTAssertTrue(button("סגור").waitForExistence(timeout: 10))
         audit("4-day")

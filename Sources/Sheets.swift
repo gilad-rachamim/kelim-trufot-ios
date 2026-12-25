@@ -121,7 +121,7 @@ struct MedListView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(med.name).font(.title3.bold()).foregroundStyle(Color.primary)
                             Text(med.times.map(Schedule.clock).joined(separator: ", ")
-                                 + (med.weekdays.count == 7 ? " · כל יום" : " · \(med.weekdays.count) ימים בשבוע"))
+                                 + (med.weekdays.count == 7 ? " · כל יום" : med.weekdays.count == 1 ? " · יום אחד בשבוע" : " · \(med.weekdays.count) ימים בשבוע"))
                                 .foregroundStyle(Color.soft)
                         }
                     }
