@@ -46,6 +46,18 @@ final class TrufotUITests: XCTestCase {
         button.tap()
     }
 
+    /// פריט בתפריט: בלי גלילה, כי גלילה סוגרת את התפריט. אם הגיליון הקודם עוד נסגר, פותחים שוב.
+    private func menu(_ item: String, shot name: String? = nil) {
+        let entry = button(item)
+        for _ in 0..<3 where !entry.exists {
+            sleep(1)
+            button("עוד").tap()
+            _ = entry.waitForExistence(timeout: 5)
+        }
+        if let name { shot(name) }
+        entry.tap()
+    }
+
     private func button(_ label: String) -> XCUIElement { app.buttons[label].firstMatch }
 
     private func answerPermission() {
@@ -113,13 +125,10 @@ final class TrufotUITests: XCTestCase {
         audit("4-day")
         button("סגור").tap()
         for _ in 0..<4 { app.swipeDown() }
-        button("עוד").tap()
-        shot("5-menu")
-        tap(button("כל התרופות"))
+        menu("כל התרופות", shot: "5-menu")
         audit("6-list")
         tap(button("סגור"))
-        button("עוד").tap()
-        tap(button("הגדרות ואודות"))
+        menu("הגדרות ואודות")
         XCTAssertTrue(has("מיזם") || has("התראות"))
         audit("7-about")
     }
