@@ -36,7 +36,11 @@ final class TrufotUITests: XCTestCase {
     private func has(_ part: String, _ wait: TimeInterval = 10) -> Bool { element(part).waitForExistence(timeout: wait) }
 
     private func tap(_ button: XCUIElement) {
-        XCTAssertTrue(button.waitForExistence(timeout: 15), "missing \(button)")
+        // רשימת טופס טוענת שורות רק כשמגיעים אליהן
+        if !button.waitForExistence(timeout: 5) {
+            for _ in 0..<8 where !button.exists { app.swipeUp() }
+        }
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "missing \(button)")
         for _ in 0..<8 where !button.isHittable { app.swipeUp() }
         for _ in 0..<12 where !button.isHittable { app.swipeDown() }
         button.tap()
